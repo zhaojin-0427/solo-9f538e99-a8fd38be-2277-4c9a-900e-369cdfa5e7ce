@@ -1,0 +1,52 @@
+
+---- case t_a: expect exit code 1 ----
+run t_a -> exit code 1 (expected 1)
+PASS [t_a]
+-- map archive selection --
+3:conv.a(foo.o)                 t_a.o (a_only)
+12:                0x0000000000000000        0x0 conv.a(foo.o)
+108: .text          0x000000000040101c       0x16 conv.a(foo.o)
+134: .eh_frame      0x0000000000402038       0x40 conv.a(foo.o)
+234: .data          0x0000000000403000        0x0 conv.a(foo.o)
+248: .bss           0x0000000000403000        0x0 conv.a(foo.o)
+292: .comment       0x0000000000000027       0x28 conv.a(foo.o)
+-- symbols in linked binary --
+0000000000401000 T _start
+000000000040101c T a_only
+0000000000401013 T exit_code
+0000000000401027 T who
+
+---- case t_b: expect exit code 2 ----
+run t_b -> exit code 2 (expected 2)
+PASS [t_b]
+-- map archive selection --
+3:conv.a(foo.o)                 t_b.o (b_only)
+12:                0x0000000000000000        0x0 conv.a(foo.o)
+108: .text          0x000000000040101c       0x16 conv.a(foo.o)
+134: .eh_frame      0x0000000000402038       0x40 conv.a(foo.o)
+234: .data          0x0000000000403000        0x0 conv.a(foo.o)
+248: .bss           0x0000000000403000        0x0 conv.a(foo.o)
+292: .comment       0x0000000000000027       0x28 conv.a(foo.o)
+-- symbols in linked binary --
+0000000000401000 T _start
+000000000040101c T b_only
+0000000000401013 T exit_code
+0000000000401027 T who
+
+---- case t_who: expect exit code 100 ----
+run t_who -> exit code 100 (expected 100)
+PASS [t_who]
+-- map archive selection --
+3:conv.a(foo.o)                 t_who.o (who)
+12:                0x0000000000000000        0x0 conv.a(foo.o)
+108: .text          0x000000000040101c       0x16 conv.a(foo.o)
+134: .eh_frame      0x0000000000402038       0x40 conv.a(foo.o)
+234: .data          0x0000000000403000        0x0 conv.a(foo.o)
+248: .bss           0x0000000000403000        0x0 conv.a(foo.o)
+292: .comment       0x0000000000000027       0x28 conv.a(foo.o)
+-- symbols in linked binary --
+0000000000401000 T _start
+000000000040101c T a_only
+0000000000401013 T exit_code
+0000000000401027 T who
+

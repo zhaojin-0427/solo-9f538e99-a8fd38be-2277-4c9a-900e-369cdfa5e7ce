@@ -1,0 +1,48 @@
+services:
+  converter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: gst-thin2regular:latest
+    container_name: gst-converter
+    ports:
+      - "8000:8000"
+    environment:
+      BUILD_VOLUME: /build-volume
+      ARTIFACTS_DIR: /artifacts
+      # One conversion at a time inside the process (global lock); the budget
+      # check reported by the API uses 144 MiB.
+      PEAK_NEW_FILE_LIMIT: "150994944"
+    volumes:
+      # Read-only build volume: GNU thin archives + CI manifests + ELF objects.
+      - ./build-volume:/build-volume:ro
+      # Writable output: published <lib>.a, sidecars, state and metrics.
+      - ./artifacts:/artifacts
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5).status==200 else 1)"]
+      interval: 10s
+      timeout: 6s
+      retries: 6
+      start_period: 5s
+
+  # Optional verification service:
+  #   docker compose --profile ldtest run --rm ldtest
+  # It mounts ONLY the artifacts directory (read-only) and the ldtest harness;
+  # ./build-volume is not mounted, reproducing the offline station that only
+  # has the downloaded regular archive.
+  ldtest:
+    profiles: ["ldtest"]
+    build:
+      context: .
+      dockerfile: Dockerfile.ldtest
+    image: gst-ldtest:latest
+    container_name: gst-ldtest
+    depends_on:
+      converter:
+        condition: service_healthy
+    volumes:
+      - ./artifacts:/artifacts:ro
+      - ./ldtest:/ldtest:ro
+    entrypoint: ["bash", "/ldtest/run_ld_test.sh"]
+    command: ["/artifacts/dupnames.a"]

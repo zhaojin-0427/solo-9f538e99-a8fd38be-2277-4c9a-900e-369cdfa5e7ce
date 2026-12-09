@@ -1,0 +1,273 @@
+Using Python: /workspace/.venv/bin/python
+==> [1/6] Generate sample build volume and seed last-good artifacts
+[make_samples] root=/workspace
+  $ as src/m00.s -o objects/m00.o (cwd=/workspace/build-volume/libraries/sample128)
+  $ as src/m01.s -o objects/m01.o (cwd=/workspace/build-volume/libraries/sample128)
+  $ as src/m02.s -o objects/m02.o (cwd=/workspace/build-volume/libraries/sample128)
+  $ as src/m03.s -o objects/m03.o (cwd=/workspace/build-volume/libraries/sample128)
+  $ as src/m04.s -o objects/m04.o (cwd=/workspace/build-volume/libraries/sample128)
+  $ as src/m05.s -o objects/m05.o (cwd=/workspace/build-volume/libraries/sample128)
+  $ as src/m06.s -o objects/m06.o (cwd=/workspace/build-volume/libraries/sample128)
+  $ as src/m07.s -o objects/m07.o (cwd=/workspace/build-volume/libraries/sample128)
+  $ as src/m08.s -o objects/m08.o (cwd=/workspace/build-volume/libraries/sample128)
+  $ as src/m09.s -o objects/m09.o (cwd=/workspace/build-volume/libraries/sample128)
+  $ as src/m10.s -o objects/m10.o (cwd=/workspace/build-volume/libraries/sample128)
+  $ as src/m11.s -o objects/m11.o (cwd=/workspace/build-volume/libraries/sample128)
+  $ as src/m12.s -o objects/m12.o (cwd=/workspace/build-volume/libraries/sample128)
+  $ as src/m13.s -o objects/m13.o (cwd=/workspace/build-volume/libraries/sample128)
+  $ as src/m14.s -o objects/m14.o (cwd=/workspace/build-volume/libraries/sample128)
+  $ as src/m15.s -o objects/m15.o (cwd=/workspace/build-volume/libraries/sample128)
+  $ ar --thin rcs archive/libsample128.a objects/m00.o objects/m01.o objects/m02.o objects/m03.o objects/m04.o objects/m05.o objects/m06.o objects/m07.o objects/m08.o objects/m09.o objects/m10.o objects/m11.o objects/m12.o objects/m13.o objects/m14.o objects/m15.o (cwd=/workspace/build-volume/libraries/sample128)
+  sample128 object total = 134230784 bytes = 128.012 MiB across 16 objects
+  seeding last-good artifact for sample128 via converter engine ...
+  seeded /workspace/artifacts/sample128.a size=134232312 members=16 reads=134242560
+  $ gcc -c -O0 objects/dirA/foo.c -o objects/dirA/foo.o (cwd=/workspace/build-volume/libraries/dupnames)
+  $ gcc -c -O0 objects/dirB/foo.c -o objects/dirB/foo.o (cwd=/workspace/build-volume/libraries/dupnames)
+  $ ar --thin rcs archive/libdupnames.a objects/dirA/foo.o objects/dirB/foo.o (cwd=/workspace/build-volume/libraries/dupnames)
+  seeding last-good artifact for dupnames via converter engine ...
+  seeded /workspace/artifacts/dupnames.a size=2630 members=2 reads=4212
+  $ gcc -c -O0 objects/a.c -o objects/a.o (cwd=/workspace/build-volume/libraries/badmagic)
+  $ gcc -c -O0 objects/b.c -o objects/b.o (cwd=/workspace/build-volume/libraries/badmagic)
+  $ ar --thin rcs archive/libbadmagic.a objects/a.o objects/b.o (cwd=/workspace/build-volume/libraries/badmagic)
+  seeding last-good artifact for badmagic via converter engine ...
+  seeded /workspace/artifacts/badmagic.a size=2430 members=2 reads=3968
+  mutated /workspace/build-volume/libraries/badmagic/archive/libbadmagic.a -> bad magic
+  $ gcc -c -O0 objects/part0.c -o objects/part0.o (cwd=/workspace/build-volume/libraries/truncated)
+  $ gcc -c -O0 objects/part1.c -o objects/part1.o (cwd=/workspace/build-volume/libraries/truncated)
+  $ gcc -c -O0 objects/part2.c -o objects/part2.o (cwd=/workspace/build-volume/libraries/truncated)
+  $ ar --thin rcs archive/libtruncated.a objects/part0.o objects/part1.o objects/part2.o (cwd=/workspace/build-volume/libraries/truncated)
+  seeding last-good artifact for truncated via converter engine ...
+  seeded /workspace/artifacts/truncated.a size=3636 members=3 reads=5991
+  truncated /workspace/build-volume/libraries/truncated/archive/libtruncated.a from 420 to 24 bytes
+  $ gcc -c -O0 objects/o0.c -o objects/o0.o (cwd=/workspace/build-volume/libraries/ordermismatch)
+  $ gcc -c -O0 objects/o1.c -o objects/o1.o (cwd=/workspace/build-volume/libraries/ordermismatch)
+  $ gcc -c -O0 objects/o2.c -o objects/o2.o (cwd=/workspace/build-volume/libraries/ordermismatch)
+  $ ar --thin rcs archive/libordermismatch.a objects/o0.o objects/o1.o objects/o2.o (cwd=/workspace/build-volume/libraries/ordermismatch)
+  seeding last-good artifact for ordermismatch via converter engine ...
+  seeded /workspace/artifacts/ordermismatch.a size=3604 members=3 reads=5949
+  $ ar --thin rcs archive/libordermismatch.a objects/o2.o objects/o0.o objects/o1.o (cwd=/workspace/build-volume/libraries/ordermismatch)
+  rebuilt /workspace/build-volume/libraries/ordermismatch/archive/libordermismatch.a with order [o2,o0,o1] vs manifest [o0,o1,o2]
+  $ gcc -c -O0 objects/keep.c -o objects/keep.o (cwd=/workspace/build-volume/libraries/missingobject)
+  $ gcc -c -O0 objects/gone.c -o objects/gone.o (cwd=/workspace/build-volume/libraries/missingobject)
+  $ ar --thin rcs archive/libmissingobject.a objects/keep.o objects/gone.o (cwd=/workspace/build-volume/libraries/missingobject)
+  seeding last-good artifact for missingobject via converter engine ...
+  seeded /workspace/artifacts/missingobject.a size=2450 members=2 reads=3994
+  removed objects/gone.o after seeding
+  $ gcc -c -O0 objects/p0.c -o objects/p0.o (cwd=/workspace/build-volume/libraries/swaplast)
+  $ gcc -c -O0 objects/p1.c -o objects/p1.o (cwd=/workspace/build-volume/libraries/swaplast)
+  $ as src/last_orig.s -o objects/last.orig.o (cwd=/workspace/build-volume/libraries/swaplast)
+  $ as src/last_swap.s -o objects/last.swap.o (cwd=/workspace/build-volume/libraries/swaplast)
+  $ ar --thin rcs archive/libswaplast.a objects/p0.o objects/p1.o objects/last.o (cwd=/workspace/build-volume/libraries/swaplast)
+  seeding last-good artifact for swaplast via converter engine ...
+  seeded /workspace/artifacts/swaplast.a size=3396 members=3 reads=5581
+  replaced objects/last.o with same-length variant (880 bytes, sha changed)
+
+[make_samples] generated libraries:
+  - badmagic         thin=libbadmagic.a        manifest=yes
+  - dupnames         thin=libdupnames.a        manifest=yes
+  - missingobject    thin=libmissingobject.a   manifest=yes
+  - ordermismatch    thin=libordermismatch.a   manifest=yes
+  - sample128        thin=libsample128.a       manifest=yes
+  - swaplast         thin=libswaplast.a        manifest=yes
+  - truncated        thin=libtruncated.a       manifest=yes
+
+[make_samples] sample128 object total: 134230784 bytes (128.012 MiB)
+[make_samples] seeded last-good artifacts under /workspace/artifacts
+==> [2/6] Run core unit tests
+test_failures_report_codes_and_keep_last_good (test_core.ConversionIntegrationTests.test_failures_report_codes_and_keep_last_good) ... ok
+test_success_preserves_bytes_order_and_duplicate_names (test_core.ConversionIntegrationTests.test_success_preserves_bytes_order_and_duplicate_names) ... ok
+test_peak_tracker_counts_rename_once (test_core.MeterTests.test_peak_tracker_counts_rename_once) ... ok
+test_reader_counts_every_read_including_rereads (test_core.MeterTests.test_reader_counts_every_read_including_rereads) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.141s
+
+OK
+==> [3/6] Start FastAPI/uvicorn on http://127.0.0.1:8000
+==> [4/6] Run API end-to-end checks (health wait happens inside)
+[PASS] health {"status": "ok", "service": "gst-thin2regular", "version": "1.0.0", "build_volume": "/workspace/build-volume", "build_volume_exists": true, "artifacts_dir": "/workspace/artifacts", "peak_new_file_limit_bytes": 150994944, "peak_new_file_limit_mib": 144.0}
+[PASS] library listing contains all 7 samples names=['badmagic', 'dupnames', 'missingobject', 'ordermismatch', 'sample128', 'swaplast', 'truncated']
+[PASS] sample128 member_count=16 members=16
+[PASS] sample128 logical object bytes >= 128 MiB logical=134230784 (128.012 MiB)
+[PASS] sample128 metered object bytes read > 0 and >= logical read=134242560 (128.024 MiB) calls=224
+[PASS] engine peak new-file bytes <= 144 MiB peak=134243755 (128.025 MiB)
+[PASS] external watchdog peak new bytes <= 144 MiB watchdog_peak=134232312 (128.014 MiB) samples=59 peak_files={".tmp/sample128.8f7b25b8fb8c.part": 134232312}
+[PASS] sample128 download sha256 matches report size=134232312 sha=f525aad45d9c3306
+[PASS] sample128 download size matches report file=134232312 report=134232312
+[PASS] dupnames convert ok with 2 members status=200
+[PASS] dupnames download sha256 matches size=2630
+[PASS] dupnames both ar_name=foo.o in order names=['foo.o', 'foo.o']
+[PASS] dupnames source paths are distinct dirs ['objects/dirA/foo.o', 'objects/dirB/foo.o']
+[PASS] dupnames both members define who with A first [('objects/dirA/foo.o', ['a_only', 'who']), ('objects/dirB/foo.o', ['b_only', 'who'])]
+[PASS] badmagic fails with ARCHIVE_MAGIC_INVALID status=422 code=ARCHIVE_MAGIC_INVALID message=薄归档 /workspace/build-volume/libraries/badmagic/archive/libbadmagic.a 魔数错误：期望 b'!<thin>\n'（GNU 薄归档），实际 b'NOT-A-GN'。
+[PASS] badmagic failure response points at previous artifact {"available": true, "download_url": "/api/libraries/badmagic/artifact", "size": 2430, "sha256": "62c562eadbec7ad1b487484237ee259b06f34a4530dd725bc14b9a3e2f917cc3", "published_at": "2026-12-09T00:54:08
+[PASS] badmagic last-good artifact downloads and matches seeded sha size=2430 sha=62c562eadbec7ad1 prev_sha=62c562eadbec7ad1
+[PASS] badmagic state records failure code and retains last_success last_failure=ARCHIVE_MAGIC_INVALID last_success=True
+[PASS] truncated fails with ARCHIVE_TRUNCATED status=422 code=ARCHIVE_TRUNCATED message=薄归档 /workspace/build-volume/libraries/truncated/archive/libtruncated.a 在偏移 0x8 处截断：剩余 16 字节，不足一个 60 字节 ar 头。
+[PASS] truncated failure response points at previous artifact {"available": true, "download_url": "/api/libraries/truncated/artifact", "size": 3636, "sha256": "e95d0a760856fd26cf7a9e48557a2ae37d6830624c6f591448c89445e3b404d5", "published_at": "2026-12-09T00:54:0
+[PASS] truncated last-good artifact downloads and matches seeded sha size=3636 sha=e95d0a760856fd26 prev_sha=e95d0a760856fd26
+[PASS] truncated state records failure code and retains last_success last_failure=ARCHIVE_TRUNCATED last_success=True
+[PASS] ordermismatch fails with MANIFEST_MISMATCH status=422 code=MANIFEST_MISMATCH message=第 1 个成员顺序/路径不符：薄归档成员 '../objects/o2.o' (归一化 'objects/o2.o')，CI 清单为 'objects/o0.o'。清单必须与薄归档的有序成员路径一致（路径基准差异已按归档目录归一化）。
+[PASS] ordermismatch failure response points at previous artifact {"available": true, "download_url": "/api/libraries/ordermismatch/artifact", "size": 3604, "sha256": "3fc962e72eef44a4f0fe935ca240472295382be4881afe554c127f046e26e448", "published_at": "2026-12-09T00:
+[PASS] ordermismatch last-good artifact downloads and matches seeded sha size=3604 sha=3fc962e72eef44a4 prev_sha=3fc962e72eef44a4
+[PASS] ordermismatch state records failure code and retains last_success last_failure=MANIFEST_MISMATCH last_success=True
+[PASS] missingobject fails with OBJECT_MISSING status=422 code=OBJECT_MISSING message=成员对象缺失：清单第 2 项 'objects/gone.o' 解析为 /workspace/build-volume/libraries/missingobject/objects/gone.o，但文件不存在。
+[PASS] missingobject failure response points at previous artifact {"available": true, "download_url": "/api/libraries/missingobject/artifact", "size": 2450, "sha256": "82d32ce530f758acd892e9410467badb7c3c2650ff808763e8ad746b2349e619", "published_at": "2026-12-09T00:
+[PASS] missingobject last-good artifact downloads and matches seeded sha size=2450 sha=82d32ce530f758ac prev_sha=82d32ce530f758ac
+[PASS] missingobject state records failure code and retains last_success last_failure=OBJECT_MISSING last_success=True
+[PASS] swaplast fails with DIGEST_MISMATCH status=422 code=DIGEST_MISMATCH message=成员 'objects/last.o' 正文 SHA-256 摘要不符：清单期望 c1dc391d800cc6b439d6750519e77b3a4a706cbd06d0d71d92a3a34c96767173，实测 bee01b82c10
+[PASS] swaplast failure response points at previous artifact {"available": true, "download_url": "/api/libraries/swaplast/artifact", "size": 3396, "sha256": "d8211147e4d26acfd01bf2e78e5774950d49ba7316a880caf472559427658de8", "published_at": "2026-12-09T00:54:08
+[PASS] swaplast last-good artifact downloads and matches seeded sha size=3396 sha=d8211147e4d26acf prev_sha=d8211147e4d26acf
+[PASS] swaplast state records failure code and retains last_success last_failure=DIGEST_MISMATCH last_success=True
+[PASS] unknown library convert -> 404 LIBRARY_NOT_FOUND status=404 body={'ok': False, 'error': {'code': 'LIBRARY_NOT_FOUND', 'message': "未在构建卷 /workspace/build-volume/libraries/nope 下找到库 'nope' 的目录 (期望布局 /workspace/build-volume/libraries/nope/libraries/nope/)。", 'details'
+[PASS] missing artifact download -> 404 ARTIFACT_NOT_FOUND status=404 body={'ok': False, 'error': {'code': 'ARTIFACT_NOT_FOUND', 'message': "库 'nope' 还没有成功发布的成品 .a，无法下载。", 'details': {'library': 'nope'}}, 'previous_artifact': None}
+[PASS] sample128 second conversion succeeds status=200
+[PASS] sample128 re-download after replace matches run2 sha atomic publish stable
+[PASS] metrics log records every sample128 conversion with read bytes sample128 ok records=3 reads=[134242560, 134242560, 134242560]
+[PASS] metrics log records all five failure attempts failed libs=['badmagic', 'missingobject', 'ordermismatch', 'swaplast', 'truncated']
+
+==== selfcheck: 40/40 checks passed ====
+summary written to /workspace/docs/selfcheck-results.json
+ALL API SELF-CHECKS PASSED
+==> [5/6] Verify archive bytes/order with GNU ar-compatible reader
+archive=/workspace/.selfcheck-downloads/sample128.a (134232312 bytes)
+regular members=16 manifest members=16
+  [ 0] ok ar_name='m00.o' src='objects/m00.o' size=8389424 sha=820d6f312e959048... basename_match=True bytes_match=True
+  [ 1] ok ar_name='m01.o' src='objects/m01.o' size=8389424 sha=3e2c32e3533e5128... basename_match=True bytes_match=True
+  [ 2] ok ar_name='m02.o' src='objects/m02.o' size=8389424 sha=a8df39749247aff5... basename_match=True bytes_match=True
+  [ 3] ok ar_name='m03.o' src='objects/m03.o' size=8389424 sha=d34f92061a0f053b... basename_match=True bytes_match=True
+  [ 4] ok ar_name='m04.o' src='objects/m04.o' size=8389424 sha=0e5acb94d3611c17... basename_match=True bytes_match=True
+  [ 5] ok ar_name='m05.o' src='objects/m05.o' size=8389424 sha=15867c92160c7103... basename_match=True bytes_match=True
+  [ 6] ok ar_name='m06.o' src='objects/m06.o' size=8389424 sha=255b5938d08aadee... basename_match=True bytes_match=True
+  [ 7] ok ar_name='m07.o' src='objects/m07.o' size=8389424 sha=262195d7251f777a... basename_match=True bytes_match=True
+  [ 8] ok ar_name='m08.o' src='objects/m08.o' size=8389424 sha=c211651533befed8... basename_match=True bytes_match=True
+  [ 9] ok ar_name='m09.o' src='objects/m09.o' size=8389424 sha=75796b50af097cab... basename_match=True bytes_match=True
+  [10] ok ar_name='m10.o' src='objects/m10.o' size=8389424 sha=8c6642b099275b3a... basename_match=True bytes_match=True
+  [11] ok ar_name='m11.o' src='objects/m11.o' size=8389424 sha=e80dd1c2df483012... basename_match=True bytes_match=True
+  [12] ok ar_name='m12.o' src='objects/m12.o' size=8389424 sha=f8b641bd2c4ec3d4... basename_match=True bytes_match=True
+  [13] ok ar_name='m13.o' src='objects/m13.o' size=8389424 sha=842d8ce04a32b509... basename_match=True bytes_match=True
+  [14] ok ar_name='m14.o' src='objects/m14.o' size=8389424 sha=3e3da9603ec74475... basename_match=True bytes_match=True
+  [15] ok ar_name='m15.o' src='objects/m15.o' size=8389424 sha=cd51c3f04dc7b48f... basename_match=True bytes_match=True
+VERIFY OK: every member's original bytes and order are preserved.
+archive=/workspace/.selfcheck-downloads/dupnames.a (2630 bytes)
+regular members=2 manifest members=2
+  [ 0] ok ar_name='foo.o' src='objects/dirA/foo.o' size=1200 sha=f8c15826745ece01... basename_match=True bytes_match=True
+  [ 1] ok ar_name='foo.o' src='objects/dirB/foo.o' size=1200 sha=818c4a70b2fba643... basename_match=True bytes_match=True
+duplicate ar member names preserved as separate entries: ['foo.o']
+VERIFY OK: every member's original bytes and order are preserved.
+==> [6/6] GNU ld link verification in a clean dir (no build volume)
+-- ar t sample128 (expect 16 members) --
+m00.o
+m01.o
+m02.o
+m03.o
+m04.o
+m05.o
+m06.o
+m07.o
+m08.o
+m09.o
+m10.o
+m11.o
+m12.o
+m13.o
+m14.o
+m15.o
+-- ar t dupnames (expect two foo.o) --
+foo.o
+foo.o
+  seeded last-good badmagic.lastgood.a is a valid ar archive
+  seeded last-good truncated.lastgood.a is a valid ar archive
+  seeded last-good ordermismatch.lastgood.a is a valid ar archive
+  seeded last-good missingobject.lastgood.a is a valid ar archive
+  seeded last-good swaplast.lastgood.a is a valid ar archive
+============================================================
+GNU ld link verification
+archive      : /workspace/.selfcheck-downloads/dupnames.a
+copied to    : /workspace/.selfcheck-downloads/ld-work/conv.a
+sources      : /workspace/ldtest/src
+ld version   : GNU ld (GNU Binutils for Debian) 2.40
+gcc version  : gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+work dir     : /workspace/.selfcheck-downloads/ld-work
+============================================================
+[ok] archive contains no build-volume path strings
+
+---- case t_a: expect exit code 1 ----
+run t_a -> exit code 1 (expected 1)
+PASS [t_a]
+-- map archive selection --
+3:conv.a(foo.o)                 t_a.o (a_only)
+12:                0x0000000000000000        0x0 conv.a(foo.o)
+108: .text          0x000000000040101c       0x16 conv.a(foo.o)
+134: .eh_frame      0x0000000000402038       0x40 conv.a(foo.o)
+234: .data          0x0000000000403000        0x0 conv.a(foo.o)
+248: .bss           0x0000000000403000        0x0 conv.a(foo.o)
+292: .comment       0x0000000000000027       0x28 conv.a(foo.o)
+-- symbols in linked binary --
+0000000000401000 T _start
+000000000040101c T a_only
+0000000000401013 T exit_code
+0000000000401027 T who
+
+---- case t_b: expect exit code 2 ----
+run t_b -> exit code 2 (expected 2)
+PASS [t_b]
+-- map archive selection --
+3:conv.a(foo.o)                 t_b.o (b_only)
+12:                0x0000000000000000        0x0 conv.a(foo.o)
+108: .text          0x000000000040101c       0x16 conv.a(foo.o)
+134: .eh_frame      0x0000000000402038       0x40 conv.a(foo.o)
+234: .data          0x0000000000403000        0x0 conv.a(foo.o)
+248: .bss           0x0000000000403000        0x0 conv.a(foo.o)
+292: .comment       0x0000000000000027       0x28 conv.a(foo.o)
+-- symbols in linked binary --
+0000000000401000 T _start
+000000000040101c T b_only
+0000000000401013 T exit_code
+0000000000401027 T who
+
+---- case t_who: expect exit code 100 ----
+run t_who -> exit code 100 (expected 100)
+PASS [t_who]
+-- map archive selection --
+3:conv.a(foo.o)                 t_who.o (who)
+12:                0x0000000000000000        0x0 conv.a(foo.o)
+108: .text          0x000000000040101c       0x16 conv.a(foo.o)
+134: .eh_frame      0x0000000000402038       0x40 conv.a(foo.o)
+234: .data          0x0000000000403000        0x0 conv.a(foo.o)
+248: .bss           0x0000000000403000        0x0 conv.a(foo.o)
+292: .comment       0x0000000000000027       0x28 conv.a(foo.o)
+-- symbols in linked binary --
+0000000000401000 T _start
+000000000040101c T a_only
+0000000000401013 T exit_code
+0000000000401027 T who
+
+Report written: /workspace/.selfcheck-downloads/ld-work/ld-test-report.txt
+Artifacts in /workspace/.selfcheck-downloads/ld-work:
+  total 96
+  -rw-r--r-- 1 node node 2630 Dec  9 00:54 conv.a
+  -rw-r--r-- 1 node node  712 Dec  9 00:54 exit.o
+  -rw-r--r-- 1 node node 2052 Dec  9 00:54 ld-test-report.txt
+  -rwxr-xr-x 1 node node 9152 Dec  9 00:54 prog_t_a
+  -rwxr-xr-x 1 node node 9152 Dec  9 00:54 prog_t_b
+  -rwxr-xr-x 1 node node 9152 Dec  9 00:54 prog_t_who
+  -rw-r--r-- 1 node node    0 Dec  9 00:54 t_a.ld.err
+  -rw-r--r-- 1 node node 9531 Dec  9 00:54 t_a.map
+  -rw-r--r-- 1 node node 1296 Dec  9 00:54 t_a.o
+  -rw-r--r-- 1 node node    0 Dec  9 00:54 t_b.ld.err
+  -rw-r--r-- 1 node node 9531 Dec  9 00:54 t_b.map
+  -rw-r--r-- 1 node node 1296 Dec  9 00:54 t_b.o
+  -rw-r--r-- 1 node node    0 Dec  9 00:54 t_who.ld.err
+  -rw-r--r-- 1 node node 9558 Dec  9 00:54 t_who.map
+  -rw-r--r-- 1 node node 1296 Dec  9 00:54 t_who.o
+
+ALL LD CASES PASSED: two same-named foo.o members each linkable;
+competing 'who' resolves to the first/preferred member (exit 100).
+
+============================================================
+SELF-CHECK COMPLETE: all API checks, byte verification and
+GNU ld cases passed. Summary: docs/selfcheck-results.json
+Server log: /tmp/gst-uvicorn-8000.log
+Downloads:  /workspace/.selfcheck-downloads
+============================================================

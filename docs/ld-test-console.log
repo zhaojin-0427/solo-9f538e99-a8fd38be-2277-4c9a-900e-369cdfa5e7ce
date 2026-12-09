@@ -1,0 +1,83 @@
+============================================================
+GNU ld link verification
+archive      : /workspace/.selfcheck-downloads/dupnames.a
+copied to    : /workspace/.selfcheck-downloads/ld-work/conv.a
+sources      : /workspace/ldtest/src
+ld version   : GNU ld (GNU Binutils for Debian) 2.40
+gcc version  : gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+work dir     : /workspace/.selfcheck-downloads/ld-work
+============================================================
+[ok] archive contains no build-volume path strings
+
+---- case t_a: expect exit code 1 ----
+run t_a -> exit code 1 (expected 1)
+PASS [t_a]
+-- map archive selection --
+3:conv.a(foo.o)                 t_a.o (a_only)
+12:                0x0000000000000000        0x0 conv.a(foo.o)
+108: .text          0x000000000040101c       0x16 conv.a(foo.o)
+134: .eh_frame      0x0000000000402038       0x40 conv.a(foo.o)
+234: .data          0x0000000000403000        0x0 conv.a(foo.o)
+248: .bss           0x0000000000403000        0x0 conv.a(foo.o)
+292: .comment       0x0000000000000027       0x28 conv.a(foo.o)
+-- symbols in linked binary --
+0000000000401000 T _start
+000000000040101c T a_only
+0000000000401013 T exit_code
+0000000000401027 T who
+
+---- case t_b: expect exit code 2 ----
+run t_b -> exit code 2 (expected 2)
+PASS [t_b]
+-- map archive selection --
+3:conv.a(foo.o)                 t_b.o (b_only)
+12:                0x0000000000000000        0x0 conv.a(foo.o)
+108: .text          0x000000000040101c       0x16 conv.a(foo.o)
+134: .eh_frame      0x0000000000402038       0x40 conv.a(foo.o)
+234: .data          0x0000000000403000        0x0 conv.a(foo.o)
+248: .bss           0x0000000000403000        0x0 conv.a(foo.o)
+292: .comment       0x0000000000000027       0x28 conv.a(foo.o)
+-- symbols in linked binary --
+0000000000401000 T _start
+000000000040101c T b_only
+0000000000401013 T exit_code
+0000000000401027 T who
+
+---- case t_who: expect exit code 100 ----
+run t_who -> exit code 100 (expected 100)
+PASS [t_who]
+-- map archive selection --
+3:conv.a(foo.o)                 t_who.o (who)
+12:                0x0000000000000000        0x0 conv.a(foo.o)
+108: .text          0x000000000040101c       0x16 conv.a(foo.o)
+134: .eh_frame      0x0000000000402038       0x40 conv.a(foo.o)
+234: .data          0x0000000000403000        0x0 conv.a(foo.o)
+248: .bss           0x0000000000403000        0x0 conv.a(foo.o)
+292: .comment       0x0000000000000027       0x28 conv.a(foo.o)
+-- symbols in linked binary --
+0000000000401000 T _start
+000000000040101c T a_only
+0000000000401013 T exit_code
+0000000000401027 T who
+
+Report written: /workspace/.selfcheck-downloads/ld-work/ld-test-report.txt
+Artifacts in /workspace/.selfcheck-downloads/ld-work:
+  total 96
+  -rw-r--r-- 1 node node 2630 Dec  9 00:40 conv.a
+  -rw-r--r-- 1 node node  712 Dec  9 00:40 exit.o
+  -rw-r--r-- 1 node node 2052 Dec  9 00:40 ld-test-report.txt
+  -rwxr-xr-x 1 node node 9152 Dec  9 00:40 prog_t_a
+  -rwxr-xr-x 1 node node 9152 Dec  9 00:40 prog_t_b
+  -rwxr-xr-x 1 node node 9152 Dec  9 00:40 prog_t_who
+  -rw-r--r-- 1 node node    0 Dec  9 00:40 t_a.ld.err
+  -rw-r--r-- 1 node node 9531 Dec  9 00:40 t_a.map
+  -rw-r--r-- 1 node node 1296 Dec  9 00:40 t_a.o
+  -rw-r--r-- 1 node node    0 Dec  9 00:40 t_b.ld.err
+  -rw-r--r-- 1 node node 9531 Dec  9 00:40 t_b.map
+  -rw-r--r-- 1 node node 1296 Dec  9 00:40 t_b.o
+  -rw-r--r-- 1 node node    0 Dec  9 00:40 t_who.ld.err
+  -rw-r--r-- 1 node node 9558 Dec  9 00:40 t_who.map
+  -rw-r--r-- 1 node node 1296 Dec  9 00:40 t_who.o
+
+ALL LD CASES PASSED: two same-named foo.o members each linkable;
+competing 'who' resolves to the first/preferred member (exit 100).

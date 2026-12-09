@@ -1,0 +1,661 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "elapsed_first_sample128_seconds": 0.357,
+  "sample128": {
+    "report": {
+      "ok": true,
+      "library": "sample128",
+      "attempt_id": "8f7b25b8fb8c",
+      "published_at": "2026-12-09T00:54:10+0000",
+      "archive": {
+        "filename": "sample128.a",
+        "path": "/workspace/artifacts/sample128.a",
+        "size": 134232312,
+        "sha256": "f525aad45d9c3306c72d92704d417de73b013469f53066b72ff4997c8c12ad17",
+        "download_url": "/api/libraries/sample128/artifact",
+        "members_url": "/api/libraries/sample128/members"
+      },
+      "member_count": 16,
+      "members": [
+        {
+          "index": 0,
+          "ar_name": "m00.o",
+          "source_path": "objects/m00.o",
+          "sha256": "820d6f312e959048b17b151b24cdfa278d5ede11cd4e0b91577bb38a31661235",
+          "size": 8389424,
+          "mode": "644",
+          "symbols": [
+            "big_part_00",
+            "part_00_fn"
+          ],
+          "bytes_read": 8390160
+        },
+        {
+          "index": 1,
+          "ar_name": "m01.o",
+          "source_path": "objects/m01.o",
+          "sha256": "3e2c32e3533e51281f9d4ac0e166a80781b792bf1971275c859a530c1aab4e22",
+          "size": 8389424,
+          "mode": "644",
+          "symbols": [
+            "big_part_01",
+            "part_01_fn"
+          ],
+          "bytes_read": 8390160
+        },
+        {
+          "index": 2,
+          "ar_name": "m02.o",
+          "source_path": "objects/m02.o",
+          "sha256": "a8df39749247aff500256533382a4c0d51c78d3c3983b55cf9a05ba98e3ba4b7",
+          "size": 8389424,
+          "mode": "644",
+          "symbols": [
+            "big_part_02",
+            "part_02_fn"
+          ],
+          "bytes_read": 8390160
+        },
+        {
+          "index": 3,
+          "ar_name": "m03.o",
+          "source_path": "objects/m03.o",
+          "sha256": "d34f92061a0f053b96e3b835b8ee3bc6367c05d4256b2126fe40587ffa56c4d8",
+          "size": 8389424,
+          "mode": "644",
+          "symbols": [
+            "big_part_03",
+            "part_03_fn"
+          ],
+          "bytes_read": 8390160
+        },
+        {
+          "index": 4,
+          "ar_name": "m04.o",
+          "source_path": "objects/m04.o",
+          "sha256": "0e5acb94d3611c17e17526d0bb7fe59ac3b59a89558b837ebbac21d4dc3dbc65",
+          "size": 8389424,
+          "mode": "644",
+          "symbols": [
+            "big_part_04",
+            "part_04_fn"
+          ],
+          "bytes_read": 8390160
+        },
+        {
+          "index": 5,
+          "ar_name": "m05.o",
+          "source_path": "objects/m05.o",
+          "sha256": "15867c92160c710368bb0848835f17b835974e64a611edaffd8e619ecb60c15e",
+          "size": 8389424,
+          "mode": "644",
+          "symbols": [
+            "big_part_05",
+            "part_05_fn"
+          ],
+          "bytes_read": 8390160
+        },
+        {
+          "index": 6,
+          "ar_name": "m06.o",
+          "source_path": "objects/m06.o",
+          "sha256": "255b5938d08aadee818e7318e471ae51a73164ca14d573710cd34249424fb0d0",
+          "size": 8389424,
+          "mode": "644",
+          "symbols": [
+            "big_part_06",
+            "part_06_fn"
+          ],
+          "bytes_read": 8390160
+        },
+        {
+          "index": 7,
+          "ar_name": "m07.o",
+          "source_path": "objects/m07.o",
+          "sha256": "262195d7251f777a7c298810adfa15a484d79f0e3a4fa759381218cf3271e90c",
+          "size": 8389424,
+          "mode": "644",
+          "symbols": [
+            "big_part_07",
+            "part_07_fn"
+          ],
+          "bytes_read": 8390160
+        },
+        {
+          "index": 8,
+          "ar_name": "m08.o",
+          "source_path": "objects/m08.o",
+          "sha256": "c211651533befed8c531144b88cb9b0e24a04278488b75397753b54a1bb279d8",
+          "size": 8389424,
+          "mode": "644",
+          "symbols": [
+            "big_part_08",
+            "part_08_fn"
+          ],
+          "bytes_read": 8390160
+        },
+        {
+          "index": 9,
+          "ar_name": "m09.o",
+          "source_path": "objects/m09.o",
+          "sha256": "75796b50af097cab77ba22c4d76b4b4859ca26725607a5de84ece38e6407dc5b",
+          "size": 8389424,
+          "mode": "644",
+          "symbols": [
+            "big_part_09",
+            "part_09_fn"
+          ],
+          "bytes_read": 8390160
+        },
+        {
+          "index": 10,
+          "ar_name": "m10.o",
+          "source_path": "objects/m10.o",
+          "sha256": "8c6642b099275b3a3b7269f6332e317198ef8db64469891a55121f8cc281bae4",
+          "size": 8389424,
+          "mode": "644",
+          "symbols": [
+            "big_part_10",
+            "part_10_fn"
+          ],
+          "bytes_read": 8390160
+        },
+        {
+          "index": 11,
+          "ar_name": "m11.o",
+          "source_path": "objects/m11.o",
+          "sha256": "e80dd1c2df483012e8f1bbd424de82ced728bfe8aff17440e46a556b5206a428",
+          "size": 8389424,
+          "mode": "644",
+          "symbols": [
+            "big_part_11",
+            "part_11_fn"
+          ],
+          "bytes_read": 8390160
+        },
+        {
+          "index": 12,
+          "ar_name": "m12.o",
+          "source_path": "objects/m12.o",
+          "sha256": "f8b641bd2c4ec3d4e312d141ea863ff4c9cf64a1eb549666571f3d5528947c9d",
+          "size": 8389424,
+          "mode": "644",
+          "symbols": [
+            "big_part_12",
+            "part_12_fn"
+          ],
+          "bytes_read": 8390160
+        },
+        {
+          "index": 13,
+          "ar_name": "m13.o",
+          "source_path": "objects/m13.o",
+          "sha256": "842d8ce04a32b509b6c93ce584622534dfa73d11e36f7c9b46f28f4209c9a931",
+          "size": 8389424,
+          "mode": "644",
+          "symbols": [
+            "big_part_13",
+            "part_13_fn"
+          ],
+          "bytes_read": 8390160
+        },
+        {
+          "index": 14,
+          "ar_name": "m14.o",
+          "source_path": "objects/m14.o",
+          "sha256": "3e3da9603ec7447540468b5a6082f83b3bc800123b80ddc0b9f14ab7c3c79573",
+          "size": 8389424,
+          "mode": "644",
+          "symbols": [
+            "big_part_14",
+            "part_14_fn"
+          ],
+          "bytes_read": 8390160
+        },
+        {
+          "index": 15,
+          "ar_name": "m15.o",
+          "source_path": "objects/m15.o",
+          "sha256": "cd51c3f04dc7b48f80a04ef8d71426e4dac3081ee00870d4a8f3b0b8737216e7",
+          "size": 8389424,
+          "mode": "644",
+          "symbols": [
+            "big_part_15",
+            "part_15_fn"
+          ],
+          "bytes_read": 8390160
+        }
+      ],
+      "read_metrics": {
+        "object_bytes_read": 134242560,
+        "object_read_calls": 224,
+        "object_bytes_logical": 134230784,
+        "by_member": [
+          {
+            "path": "objects/m00.o",
+            "bytes_read": 8390160,
+            "logical_size": 8389424,
+            "read_calls": 14,
+            "phase_bytes": {
+              "body-stream": 8389424,
+              "elf-index": 736
+            }
+          },
+          {
+            "path": "objects/m01.o",
+            "bytes_read": 8390160,
+            "logical_size": 8389424,
+            "read_calls": 14,
+            "phase_bytes": {
+              "body-stream": 8389424,
+              "elf-index": 736
+            }
+          },
+          {
+            "path": "objects/m02.o",
+            "bytes_read": 8390160,
+            "logical_size": 8389424,
+            "read_calls": 14,
+            "phase_bytes": {
+              "body-stream": 8389424,
+              "elf-index": 736
+            }
+          },
+          {
+            "path": "objects/m03.o",
+            "bytes_read": 8390160,
+            "logical_size": 8389424,
+            "read_calls": 14,
+            "phase_bytes": {
+              "body-stream": 8389424,
+              "elf-index": 736
+            }
+          },
+          {
+            "path": "objects/m04.o",
+            "bytes_read": 8390160,
+            "logical_size": 8389424,
+            "read_calls": 14,
+            "phase_bytes": {
+              "body-stream": 8389424,
+              "elf-index": 736
+            }
+          },
+          {
+            "path": "objects/m05.o",
+            "bytes_read": 8390160,
+            "logical_size": 8389424,
+            "read_calls": 14,
+            "phase_bytes": {
+              "body-stream": 8389424,
+              "elf-index": 736
+            }
+          },
+          {
+            "path": "objects/m06.o",
+            "bytes_read": 8390160,
+            "logical_size": 8389424,
+            "read_calls": 14,
+            "phase_bytes": {
+              "body-stream": 8389424,
+              "elf-index": 736
+            }
+          },
+          {
+            "path": "objects/m07.o",
+            "bytes_read": 8390160,
+            "logical_size": 8389424,
+            "read_calls": 14,
+            "phase_bytes": {
+              "body-stream": 8389424,
+              "elf-index": 736
+            }
+          },
+          {
+            "path": "objects/m08.o",
+            "bytes_read": 8390160,
+            "logical_size": 8389424,
+            "read_calls": 14,
+            "phase_bytes": {
+              "body-stream": 8389424,
+              "elf-index": 736
+            }
+          },
+          {
+            "path": "objects/m09.o",
+            "bytes_read": 8390160,
+            "logical_size": 8389424,
+            "read_calls": 14,
+            "phase_bytes": {
+              "body-stream": 8389424,
+              "elf-index": 736
+            }
+          },
+          {
+            "path": "objects/m10.o",
+            "bytes_read": 8390160,
+            "logical_size": 8389424,
+            "read_calls": 14,
+            "phase_bytes": {
+              "body-stream": 8389424,
+              "elf-index": 736
+            }
+          },
+          {
+            "path": "objects/m11.o",
+            "bytes_read": 8390160,
+            "logical_size": 8389424,
+            "read_calls": 14,
+            "phase_bytes": {
+              "body-stream": 8389424,
+              "elf-index": 736
+            }
+          },
+          {
+            "path": "objects/m12.o",
+            "bytes_read": 8390160,
+            "logical_size": 8389424,
+            "read_calls": 14,
+            "phase_bytes": {
+              "body-stream": 8389424,
+              "elf-index": 736
+            }
+          },
+          {
+            "path": "objects/m13.o",
+            "bytes_read": 8390160,
+            "logical_size": 8389424,
+            "read_calls": 14,
+            "phase_bytes": {
+              "body-stream": 8389424,
+              "elf-index": 736
+            }
+          },
+          {
+            "path": "objects/m14.o",
+            "bytes_read": 8390160,
+            "logical_size": 8389424,
+            "read_calls": 14,
+            "phase_bytes": {
+              "body-stream": 8389424,
+              "elf-index": 736
+            }
+          },
+          {
+            "path": "objects/m15.o",
+            "bytes_read": 8390160,
+            "logical_size": 8389424,
+            "read_calls": 14,
+            "phase_bytes": {
+              "body-stream": 8389424,
+              "elf-index": 736
+            }
+          }
+        ],
+        "counting_rule": "Every byte returned by read() on an ELF object is counted, including ELF index reads and any re-reads."
+      },
+      "disk_metrics": {
+        "peak_new_file_bytes": 134243755,
+        "peak_new_file_mib": 128.025,
+        "peak_files": {
+          "/workspace/artifacts/.sample128.state.json.e0g7h8qy.tmp": 5778,
+          "/workspace/artifacts/sample128.a": 134232312,
+          "/workspace/artifacts/sample128.members.json": 5665
+        }
+      },
+      "budget": {
+        "peak_new_file_bytes": 134243755,
+        "limit_bytes": 150994944,
+        "within_limit": true
+      },
+      "duration_seconds": 0.3494
+    },
+    "watchdog_peak_new_file_bytes": 134232312,
+    "watchdog_peak_new_file_mib": 128.014,
+    "downloaded_sha256": "f525aad45d9c3306c72d92704d417de73b013469f53066b72ff4997c8c12ad17"
+  },
+  "dupnames_report": {
+    "archive_sha256": "f5a4022bf5628e56477a11c6b3d1e98cfa37b66e4ead51ade9fbc2f0341de1e1",
+    "archive_size": 2630,
+    "read_metrics": {
+      "object_bytes_read": 4212,
+      "object_read_calls": 12,
+      "object_bytes_logical": 2400,
+      "by_member": [
+        {
+          "path": "objects/dirA/foo.o",
+          "bytes_read": 2106,
+          "logical_size": 1200,
+          "read_calls": 6,
+          "phase_bytes": {
+            "body-stream": 1200,
+            "elf-index": 906
+          }
+        },
+        {
+          "path": "objects/dirB/foo.o",
+          "bytes_read": 2106,
+          "logical_size": 1200,
+          "read_calls": 6,
+          "phase_bytes": {
+            "body-stream": 1200,
+            "elf-index": 906
+          }
+        }
+      ],
+      "counting_rule": "Every byte returned by read() on an ELF object is counted, including ELF index reads and any re-reads."
+    },
+    "disk_metrics": {
+      "peak_new_file_bytes": 5853,
+      "peak_new_file_mib": 0.006,
+      "peak_files": {
+        "/workspace/artifacts/.dupnames.state.json.w5sssadd.tmp": 2120,
+        "/workspace/artifacts/dupnames.a": 2630,
+        "/workspace/artifacts/dupnames.members.json": 1103
+      }
+    }
+  },
+  "checks": [
+    {
+      "check": "health",
+      "ok": true,
+      "detail": "{\"status\": \"ok\", \"service\": \"gst-thin2regular\", \"version\": \"1.0.0\", \"build_volume\": \"/workspace/build-volume\", \"build_volume_exists\": true, \"artifacts_dir\": \"/workspace/artifacts\", \"peak_new_file_limit_bytes\": 150994944, \"peak_new_file_limit_mib\": 144.0}"
+    },
+    {
+      "check": "library listing contains all 7 samples",
+      "ok": true,
+      "detail": "names=['badmagic', 'dupnames', 'missingobject', 'ordermismatch', 'sample128', 'swaplast', 'truncated']"
+    },
+    {
+      "check": "sample128 member_count=16",
+      "ok": true,
+      "detail": "members=16"
+    },
+    {
+      "check": "sample128 logical object bytes >= 128 MiB",
+      "ok": true,
+      "detail": "logical=134230784 (128.012 MiB)"
+    },
+    {
+      "check": "sample128 metered object bytes read > 0 and >= logical",
+      "ok": true,
+      "detail": "read=134242560 (128.024 MiB) calls=224"
+    },
+    {
+      "check": "engine peak new-file bytes <= 144 MiB",
+      "ok": true,
+      "detail": "peak=134243755 (128.025 MiB)"
+    },
+    {
+      "check": "external watchdog peak new bytes <= 144 MiB",
+      "ok": true,
+      "detail": "watchdog_peak=134232312 (128.014 MiB) samples=59 peak_files={\".tmp/sample128.8f7b25b8fb8c.part\": 134232312}"
+    },
+    {
+      "check": "sample128 download sha256 matches report",
+      "ok": true,
+      "detail": "size=134232312 sha=f525aad45d9c3306"
+    },
+    {
+      "check": "sample128 download size matches report",
+      "ok": true,
+      "detail": "file=134232312 report=134232312"
+    },
+    {
+      "check": "dupnames convert ok with 2 members",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "check": "dupnames download sha256 matches",
+      "ok": true,
+      "detail": "size=2630"
+    },
+    {
+      "check": "dupnames both ar_name=foo.o in order",
+      "ok": true,
+      "detail": "names=['foo.o', 'foo.o']"
+    },
+    {
+      "check": "dupnames source paths are distinct dirs",
+      "ok": true,
+      "detail": "['objects/dirA/foo.o', 'objects/dirB/foo.o']"
+    },
+    {
+      "check": "dupnames both members define who with A first",
+      "ok": true,
+      "detail": "[('objects/dirA/foo.o', ['a_only', 'who']), ('objects/dirB/foo.o', ['b_only', 'who'])]"
+    },
+    {
+      "check": "badmagic fails with ARCHIVE_MAGIC_INVALID",
+      "ok": true,
+      "detail": "status=422 code=ARCHIVE_MAGIC_INVALID message=薄归档 /workspace/build-volume/libraries/badmagic/archive/libbadmagic.a 魔数错误：期望 b'!<thin>\\n'（GNU 薄归档），实际 b'NOT-A-GN'。"
+    },
+    {
+      "check": "badmagic failure response points at previous artifact",
+      "ok": true,
+      "detail": "{\"available\": true, \"download_url\": \"/api/libraries/badmagic/artifact\", \"size\": 2430, \"sha256\": \"62c562eadbec7ad1b487484237ee259b06f34a4530dd725bc14b9a3e2f917cc3\", \"published_at\": \"2026-12-09T00:54:08"
+    },
+    {
+      "check": "badmagic last-good artifact downloads and matches seeded sha",
+      "ok": true,
+      "detail": "size=2430 sha=62c562eadbec7ad1 prev_sha=62c562eadbec7ad1"
+    },
+    {
+      "check": "badmagic state records failure code and retains last_success",
+      "ok": true,
+      "detail": "last_failure=ARCHIVE_MAGIC_INVALID last_success=True"
+    },
+    {
+      "check": "truncated fails with ARCHIVE_TRUNCATED",
+      "ok": true,
+      "detail": "status=422 code=ARCHIVE_TRUNCATED message=薄归档 /workspace/build-volume/libraries/truncated/archive/libtruncated.a 在偏移 0x8 处截断：剩余 16 字节，不足一个 60 字节 ar 头。"
+    },
+    {
+      "check": "truncated failure response points at previous artifact",
+      "ok": true,
+      "detail": "{\"available\": true, \"download_url\": \"/api/libraries/truncated/artifact\", \"size\": 3636, \"sha256\": \"e95d0a760856fd26cf7a9e48557a2ae37d6830624c6f591448c89445e3b404d5\", \"published_at\": \"2026-12-09T00:54:0"
+    },
+    {
+      "check": "truncated last-good artifact downloads and matches seeded sha",
+      "ok": true,
+      "detail": "size=3636 sha=e95d0a760856fd26 prev_sha=e95d0a760856fd26"
+    },
+    {
+      "check": "truncated state records failure code and retains last_success",
+      "ok": true,
+      "detail": "last_failure=ARCHIVE_TRUNCATED last_success=True"
+    },
+    {
+      "check": "ordermismatch fails with MANIFEST_MISMATCH",
+      "ok": true,
+      "detail": "status=422 code=MANIFEST_MISMATCH message=第 1 个成员顺序/路径不符：薄归档成员 '../objects/o2.o' (归一化 'objects/o2.o')，CI 清单为 'objects/o0.o'。清单必须与薄归档的有序成员路径一致（路径基准差异已按归档目录归一化）。"
+    },
+    {
+      "check": "ordermismatch failure response points at previous artifact",
+      "ok": true,
+      "detail": "{\"available\": true, \"download_url\": \"/api/libraries/ordermismatch/artifact\", \"size\": 3604, \"sha256\": \"3fc962e72eef44a4f0fe935ca240472295382be4881afe554c127f046e26e448\", \"published_at\": \"2026-12-09T00:"
+    },
+    {
+      "check": "ordermismatch last-good artifact downloads and matches seeded sha",
+      "ok": true,
+      "detail": "size=3604 sha=3fc962e72eef44a4 prev_sha=3fc962e72eef44a4"
+    },
+    {
+      "check": "ordermismatch state records failure code and retains last_success",
+      "ok": true,
+      "detail": "last_failure=MANIFEST_MISMATCH last_success=True"
+    },
+    {
+      "check": "missingobject fails with OBJECT_MISSING",
+      "ok": true,
+      "detail": "status=422 code=OBJECT_MISSING message=成员对象缺失：清单第 2 项 'objects/gone.o' 解析为 /workspace/build-volume/libraries/missingobject/objects/gone.o，但文件不存在。"
+    },
+    {
+      "check": "missingobject failure response points at previous artifact",
+      "ok": true,
+      "detail": "{\"available\": true, \"download_url\": \"/api/libraries/missingobject/artifact\", \"size\": 2450, \"sha256\": \"82d32ce530f758acd892e9410467badb7c3c2650ff808763e8ad746b2349e619\", \"published_at\": \"2026-12-09T00:"
+    },
+    {
+      "check": "missingobject last-good artifact downloads and matches seeded sha",
+      "ok": true,
+      "detail": "size=2450 sha=82d32ce530f758ac prev_sha=82d32ce530f758ac"
+    },
+    {
+      "check": "missingobject state records failure code and retains last_success",
+      "ok": true,
+      "detail": "last_failure=OBJECT_MISSING last_success=True"
+    },
+    {
+      "check": "swaplast fails with DIGEST_MISMATCH",
+      "ok": true,
+      "detail": "status=422 code=DIGEST_MISMATCH message=成员 'objects/last.o' 正文 SHA-256 摘要不符：清单期望 c1dc391d800cc6b439d6750519e77b3a4a706cbd06d0d71d92a3a34c96767173，实测 bee01b82c10"
+    },
+    {
+      "check": "swaplast failure response points at previous artifact",
+      "ok": true,
+      "detail": "{\"available\": true, \"download_url\": \"/api/libraries/swaplast/artifact\", \"size\": 3396, \"sha256\": \"d8211147e4d26acfd01bf2e78e5774950d49ba7316a880caf472559427658de8\", \"published_at\": \"2026-12-09T00:54:08"
+    },
+    {
+      "check": "swaplast last-good artifact downloads and matches seeded sha",
+      "ok": true,
+      "detail": "size=3396 sha=d8211147e4d26acf prev_sha=d8211147e4d26acf"
+    },
+    {
+      "check": "swaplast state records failure code and retains last_success",
+      "ok": true,
+      "detail": "last_failure=DIGEST_MISMATCH last_success=True"
+    },
+    {
+      "check": "unknown library convert -> 404 LIBRARY_NOT_FOUND",
+      "ok": true,
+      "detail": "status=404 body={'ok': False, 'error': {'code': 'LIBRARY_NOT_FOUND', 'message': \"未在构建卷 /workspace/build-volume/libraries/nope 下找到库 'nope' 的目录 (期望布局 /workspace/build-volume/libraries/nope/libraries/nope/)。\", 'details'"
+    },
+    {
+      "check": "missing artifact download -> 404 ARTIFACT_NOT_FOUND",
+      "ok": true,
+      "detail": "status=404 body={'ok': False, 'error': {'code': 'ARTIFACT_NOT_FOUND', 'message': \"库 'nope' 还没有成功发布的成品 .a，无法下载。\", 'details': {'library': 'nope'}}, 'previous_artifact': None}"
+    },
+    {
+      "check": "sample128 second conversion succeeds",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "check": "sample128 re-download after replace matches run2 sha",
+      "ok": true,
+      "detail": "atomic publish stable"
+    },
+    {
+      "check": "metrics log records every sample128 conversion with read bytes",
+      "ok": true,
+      "detail": "sample128 ok records=3 reads=[134242560, 134242560, 134242560]"
+    },
+    {
+      "check": "metrics log records all five failure attempts",
+      "ok": true,
+      "detail": "failed libs=['badmagic', 'missingobject', 'ordermismatch', 'swaplast', 'truncated']"
+    }
+  ],
+  "failures": []
+}

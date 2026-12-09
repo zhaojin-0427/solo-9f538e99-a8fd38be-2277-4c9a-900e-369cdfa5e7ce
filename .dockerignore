@@ -1,0 +1,20 @@
+# VCS / caches / local virtualenv
+.git/
+.venv/
+**__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Generated data and scratch (provided via bind mounts / generated on host)
+build-volume/
+artifacts/
+.selfcheck-downloads/
+/tmp/
+*.part
+
+# Documentation and test/tooling are not needed in the service image
+docs/
+tests/
+scripts/
+ldtest/
+*.log

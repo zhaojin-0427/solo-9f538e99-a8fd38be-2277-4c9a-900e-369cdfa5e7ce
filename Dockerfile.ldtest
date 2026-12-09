@@ -1,0 +1,6 @@
+# Image for the no-build-volume GNU ld verification.  It only receives the
+# downloaded regular archive and the small freestanding test sources; the
+# build-volume directory is deliberately not mounted into this service.
+FROM gcc:12-bookworm
+
+WORKDIR /ldtest
